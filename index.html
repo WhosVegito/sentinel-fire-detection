@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sentinel &mdash; Smart Fire Detection &amp; Alert System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<section id="login-screen" class="screen">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>SENTINEL</h1>
+        <p>Smart Fire Detection &amp; Alert System</p>
+      </div>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@facility.com" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required minlength="6" />
+      </div>
+
+      <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" id="login-btn" class="btn-primary">
+        <span class="btn-label">Sign in</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+
+      <button type="button" id="signup-btn" class="btn-ghost">Create an account</button>
+    </form>
+
+    <p class="login-foot">Monitoring stations authenticate with facility credentials only.</p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard-screen" class="screen" hidden>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark small" aria-hidden="true"></span>
+      <div>
+        <h1>SENTINEL</h1>
+        <p id="user-email" class="user-email">&mdash;</p>
+      </div>
+    </div>
+
+    <div class="system-status" id="system-status" data-state="normal">
+      <span class="status-dot"></span>
+      <span class="status-label" id="system-status-label">SYSTEM NORMAL</span>
+    </div>
+
+    <button id="logout-btn" class="btn-ghost small">Sign out</button>
+  </header>
+
+  <main class="console">
+
+    <!-- Sensor grid -->
+    <section class="panel sensor-panel" aria-label="Live sensor readings">
+      <div class="panel-head">
+        <h2>Live sensors</h2>
+        <span class="panel-sub" id="last-sync">Waiting for data&hellip;</span>
+      </div>
+      <div id="sensor-grid" class="sensor-grid"></div>
+    </section>
+
+    <!-- Alert banner (contextual, injected above log when active) -->
+    <div id="alert-banner" class="alert-banner" hidden role="alert">
+      <div class="alert-banner-text">
+        <strong id="alert-banner-title">Fire detected</strong>
+        <span id="alert-banner-detail">&mdash;</span>
+      </div>
+      <button id="alert-ack-btn" class="btn-ack">Acknowledge</button>
+    </div>
+
+    <!-- Historical log -->
+    <section class="panel log-panel" aria-label="Historical alert log">
+      <div class="panel-head">
+        <h2>Alert history</h2>
+        <span class="panel-sub" id="log-count">0 events</span>
+      </div>
+      <div id="log-list" class="log-list">
+        <p class="log-empty">No events logged yet. Readings will appear here the moment a sensor crosses a warning or fire threshold.</p>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+<!-- Toast host -->
+<div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+<!-- Firebase SDK (compat build – simplest for a static, no-bundler app) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
